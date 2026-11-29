@@ -44,13 +44,13 @@ h5py is an optional dependency needed only when converting legacy HDF5 (Chainer 
 
 Ready-to-use PyTorch generators are provided in `models/`:
 
-| Dataset | Checkpoint | Conditioning |
-| --- | --- | --- |
-| Flickr-Faces-HQ | `models/ffhq.pt` | Unconditional |
-| Animal Faces-HQ | `models/afhq.pt` | Conditional (3 classes) |
-| Anime Faces | `models/anime.pt` | Unconditional |
-| MNIST | `models/mnist.pt` | Conditional (10 classes) |
-| Kuzushiji-49 | `models/k49.pt` | Conditional (49 classes) |
+| Dataset         | Checkpoint        | Conditioning             |
+| --------------- | ----------------- | ------------------------ |
+| Flickr-Faces-HQ | `models/ffhq.pt`  | Unconditional            |
+| Animal Faces-HQ | `models/afhq.pt`  | Conditional (3 classes)  |
+| Anime Faces     | `models/anime.pt` | Unconditional            |
+| MNIST           | `models/mnist.pt` | Conditional (10 classes) |
+| Kuzushiji-49    | `models/k49.pt`   | Conditional (49 classes) |
 
 For example, inspect the MNIST model and generate images of the digit 7:
 
@@ -282,11 +282,14 @@ The converter requires h5py, but does not import Chainer.
 It preserves architecture, labels, and learned tensors, and rejects missing, extra, or incompatible weights.
 Only standalone Generator files are supported; training snapshots cannot be converted or resumed with the inference tools.
 
+Latent and style vectors continue to use `.npy` files, and the vectors exported by the original Chainer implementation can be used with the corresponding converted Generator.
+
 ## See Also
 
 - [StyleGAN FastAPI](https://github.com/curegit/stylegan-fastapi)
 - [StyleGAN Vue](https://github.com/curegit/stylegan-vue)
 - [StyleGAN Web](https://github.com/curegit/stylegan-web)
+- [Precure StyleGAN ADA](https://github.com/curegit/precure-stylegan-ada) (Chainer ver.)
 - [Precure StyleGAN](https://github.com/curegit/precure-stylegan) (old project)
 
 ## References
