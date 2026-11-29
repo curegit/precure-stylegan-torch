@@ -21,7 +21,7 @@ class Filtering(Manipulation):
         p *= self.probability_multiplier
         if p <= 0:
             return x
-        batch, channels, height, width = x.shape
+        batch, _, height, width = x.shape
         fw = abs(fftfreq(width, 1 / width))
         fh = abs(fftfreq(height, 1 / height))
         ow = ones((batch, width), dtype=float32)

@@ -91,7 +91,7 @@ class NoiseAdder(nn.Module):
         if coefficient == 0.0:
             return x
         else:
-            batch, channels, height, width = x.shape
+            batch, _, height, width = x.shape
             scale = self.s if coefficient == 1.0 else coefficient * self.s
             if fixed is None:
                 return x + scale * self.sampler(batch, 1, height, width)
