@@ -1,7 +1,7 @@
 import torch
 from math import sqrt
 from numpy import float32
-from numpy.random import Generator, PCG64
+from numpy.random import Generator, PCG64, default_rng
 from torch import nn
 from torch.nn import functional as F
 
@@ -14,11 +14,13 @@ class GaussianDistribution:
         self.sd = sd
 
     def __call__(self, *shape):
+        # Use a fresh seed every time to create different numbers across the forked processes
+        x = default_rng(seed=None).normal(size=shape, loc=self.mean, scale=self.sd).astype(float32)
         parameter = next(self.link.parameters())
-        return torch.randn(shape, device=parameter.device, dtype=parameter.dtype) * self.sd + self.mean
+        return torch.as_tensor(x, device=parameter.device, dtype=parameter.dtype)
 
     def deterministic(self, *shape, seed=0):
-        # Keep the original CPU RNG so fixed noise survives the framework change.
+        # Keep the original CPU RNG so fixed noise survives the framework change
         x = Generator(PCG64(seed)).normal(size=shape, loc=self.mean, scale=self.sd).astype(float32)
         parameter = next(self.link.parameters())
         return torch.as_tensor(x, device=parameter.device, dtype=parameter.dtype)
