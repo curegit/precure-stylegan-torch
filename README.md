@@ -150,8 +150,6 @@ For example, to generate 100 dog images in the `output` folder using the AFHQ mo
 python3 generate.py models/afhq.pt -n 100 -l dog -o output
 ```
 
-`Generator.save(path)` writes a PyTorch checkpoint containing `format_version`, `params` (architecture and labels), and `state_dict` (learned tensors). `Generator.load(path, device="cpu")` reconstructs the model for inference without Chainer or h5py. Latent and style vectors continue to use `.npy` files.
-
 `--fixed 0` fixes the per-layer injected noise.
 It does not seed the randomly sampled latent vectors, so separate runs can still generate different images.
 
