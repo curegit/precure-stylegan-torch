@@ -2,7 +2,7 @@
 
 StyleGAN 2.0 implementation with Adaptive Discriminator Augmentation
 
-This project is a PyTorch port of the [original Chainer implementation](https://github.com/curegit/precure-stylegan-ada) for continued maintenance.
+This project is a PyTorch port of [the original Chainer implementation](https://github.com/curegit/precure-stylegan-ada) for continued maintenance.
 
 ## Abstract
 
