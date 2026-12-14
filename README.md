@@ -302,7 +302,7 @@ Latent and style vectors continue to use `.npy` files, and the vectors exported 
 
 ### Datasets
 
-- [THE MNIST DATABASE of handwritten digits](http://yann.lecun.com/exdb/mnist/)
+- [THE MNIST DATABASE of handwritten digits](https://huggingface.co/datasets/ylecun/mnist)
 - [Deep Learning for Classical Japanese Literature](https://arxiv.org/abs/1812.01718)
 - [Anime-Face-Dataset](https://github.com/Mckinsey666/Anime-Face-Dataset)
 - [Flickr-Faces-HQ Dataset (FFHQ)](https://github.com/NVlabs/ffhq-dataset)
